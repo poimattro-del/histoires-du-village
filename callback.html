@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion TikTok – Histoires du Village</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Connexion TikTok</h1>
+  <div id="ok" hidden>
+    <p>✅ Autorisation reçue. Copie ce code et donne-le à Claude (il expire dans quelques minutes) :</p>
+    <pre id="code"></pre>
+    <button id="copy" type="button">Copier le code</button>
+  </div>
+  <div id="ko" hidden><p>❌ Pas de code d'autorisation dans l'adresse. <span id="err"></span></p></div>
+</main>
+<script>
+  var q = new URLSearchParams(location.search);
+  var code = q.get("code");
+  if (code) {
+    document.getElementById("ok").hidden = false;
+    document.getElementById("code").textContent = code;
+    document.getElementById("copy").onclick = function () {
+      navigator.clipboard.writeText(code).then(function () { document.getElementById("copy").textContent = "Copié !"; });
+    };
+  } else {
+    document.getElementById("ko").hidden = false;
+    document.getElementById("err").textContent = q.get("error_description") || q.get("error") || "";
+  }
+</script>
+</body>
+</html>
